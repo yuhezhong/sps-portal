@@ -1,6 +1,6 @@
 {
-  "sourceVersion": 111,
-  "commit": "d55ac841a3827fee881f01a38e0ee36899a2e090",
+  "sourceVersion": 113,
+  "commit": "b69f7597ab1e1a7f96a501e3af2bf5ffcb6280b4",
   "exportDate": "2026-12-10",
   "requiresChatGPTLogin": false,
   "files": [
@@ -11,7 +11,7 @@
     },
     {
       "path": "README.txt",
-      "sha256": "790a7abbd8f579a640df75a9901a3bba99d4d5acb0438017784549d9033b3467",
+      "sha256": "8a5e78cfff1221126a16490909633bfa70b8ec005a5a3444c63e5397ce7ac05b",
       "bytes": 883
     },
     {
@@ -6866,8 +6866,8 @@
     },
     {
       "path": "composer-guide.js",
-      "sha256": "a29659afbfcbeb6695be0926ad4654ca48d4f0ea9458d85fbb77d4cd9599da57",
-      "bytes": 20452
+      "sha256": "b832488217ac8b2fd8c4c2884b08e93c8e27a4c71701fa24a72c8fcce6894e33",
+      "bytes": 19184
     },
     {
       "path": "composer-markers.js",
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "14a776f87c945d425cf1051029d421c7ed412e476f4be101276cce4d4288e9af",
-      "bytes": 4506
+      "sha256": "74474557a5876cbf58a29ef83615b893e47a95c77e030d794cdf77387b2066c9",
+      "bytes": 4585
     },
     {
       "path": "knowledge.css",
@@ -6945,9 +6945,14 @@
       "bytes": 70742
     },
     {
+      "path": "onboarding-support.js",
+      "sha256": "02d0bdeb91b184f5dcc668c80c8620ccccf6b3727a1b584caa90c17e37244eea",
+      "bytes": 8193
+    },
+    {
       "path": "onboarding.js",
-      "sha256": "42c336f3bf7479963ef333f6d9f05eb62985edfb082135514ae230b6d1d5f8d6",
-      "bytes": 9901
+      "sha256": "b99dcee965a8e61dbd0c0434aeed3bc988539498be1d421e172fb0d484fbad88",
+      "bytes": 9921
     },
     {
       "path": "operation-guide.css",
@@ -6956,13 +6961,13 @@
     },
     {
       "path": "operation-guide.js",
-      "sha256": "57b062b03b720cf78b2fd41f1cc77b6e87c8022c1e322c8c36d0f16a362ce62d",
-      "bytes": 11268
+      "sha256": "836519017ee046e742499e02b71da2936c5aac2e31fca2fa48681885e5aad4c4",
+      "bytes": 11756
     },
     {
       "path": "portal.css",
-      "sha256": "9ef42f126bba7ce1d497770b8b07b7eccc110db26052ea34a90f8e7d5a69c02e",
-      "bytes": 5788
+      "sha256": "ce155720ffcc22d50a57c6bad4279b46e634d65c3a1cc457504ded7248261fec",
+      "bytes": 7342
     },
     {
       "path": "portal.js",

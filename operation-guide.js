@@ -84,6 +84,11 @@ render=function(){
  rewriteGuideLinks();
 };
 openHash=function(){
+ if(location.hash==='#portal/support'||location.hash==='#portal/agenda'){
+  const target=location.hash.endsWith('/support')?'onboarding-support':'onboarding-heading';
+  document.getElementById(target)?.scrollIntoView({block:'start'});
+  return;
+ }
  if(/^#(?:flow|sop)(?:\/|$)/.test(location.hash)){
   const path=canonicalGuideHash(location.hash);readGuideRoute(path);guideSeenHash=path;history.replaceState(null,'',currentGuideHash());render();
   if(guideFollowUp)document.querySelector('.delivery-follow-up')?.scrollIntoView({block:'start'});
@@ -94,11 +99,14 @@ openHash=function(){
 search=function(){
  beforeUnifiedSearch();rewriteGuideLinks();
  const query=input.value.trim().toLowerCase();if(!query)return;
- const found=composerSearchItems().filter(item=>(item.title+' '+item.text).toLowerCase().includes(query));
+ const found=[
+  {title:uiWord('SPS 支援哪些操作？','What does SPS support?'),text:'支援 不支援 維護中 排程 草稿 onboarding supported unavailable maintenance capabilities',href:'#portal/support',label:'SPS'},
+  ...composerSearchItems()
+ ].filter(item=>(item.title+' '+item.text).toLowerCase().includes(query));
  if(!found.length)return;
  const results=document.querySelector('#search-results');if(!results)return;
  results.querySelector('.empty-result')?.remove();
- results.insertAdjacentHTML('afterbegin',found.map(item=>`<a class="search-result" href="${item.href}"><small>Composer</small><strong>${esc(item.title)}</strong></a>`).join(''));
+ results.insertAdjacentHTML('afterbegin',found.map(item=>`<a class="search-result" href="${item.href}"><small>${item.label||'Composer'}</small><strong>${esc(item.title)}</strong></a>`).join(''));
 };
 for(const code of ['zh','en']){
  content[code].nav[0]=content[code].nav[1]=code==='zh'?'操作指南':'Operations guide';

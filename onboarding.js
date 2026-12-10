@@ -22,7 +22,7 @@ function onboardingAgenda() {
 }
 const portalBeforeAgenda = portal;
 portal = function() {
- return portalBeforeAgenda().replace('<div class="portal-help">', onboardingAgenda()+'<div class="portal-help">');
+ return portalBeforeAgenda().replace('<div class="portal-help">', onboardingSupport()+onboardingAgenda()+'<div class="portal-help">');
 };
 
 function facebookScheduleExercise(action) {
