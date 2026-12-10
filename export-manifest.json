@@ -1,6 +1,6 @@
 {
-  "sourceVersion": 113,
-  "commit": "b69f7597ab1e1a7f96a501e3af2bf5ffcb6280b4",
+  "sourceVersion": 114,
+  "commit": "06c1b759e9e5cfa1e0d0bc763473b15af95c1a1e",
   "exportDate": "2026-12-10",
   "requiresChatGPTLogin": false,
   "files": [
@@ -11,7 +11,7 @@
     },
     {
       "path": "README.txt",
-      "sha256": "8a5e78cfff1221126a16490909633bfa70b8ec005a5a3444c63e5397ce7ac05b",
+      "sha256": "88df51d66d4f36f4b79413195a6e11171b70c863ce6e9ca51c912c7083379fe9",
       "bytes": 883
     },
     {
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "74474557a5876cbf58a29ef83615b893e47a95c77e030d794cdf77387b2066c9",
-      "bytes": 4585
+      "sha256": "b003c777c2f150647f717a1c68e1d8d90464228c2380dcc47948bec9128c7440",
+      "bytes": 4596
     },
     {
       "path": "knowledge.css",
@@ -6946,8 +6946,8 @@
     },
     {
       "path": "onboarding-support.js",
-      "sha256": "02d0bdeb91b184f5dcc668c80c8620ccccf6b3727a1b584caa90c17e37244eea",
-      "bytes": 8193
+      "sha256": "c5e068842b0e963aba846b4cf47ad361792ada1a68d493445b4d14d81523cb4a",
+      "bytes": 6447
     },
     {
       "path": "onboarding.js",
@@ -6961,13 +6961,13 @@
     },
     {
       "path": "operation-guide.js",
-      "sha256": "836519017ee046e742499e02b71da2936c5aac2e31fca2fa48681885e5aad4c4",
-      "bytes": 11756
+      "sha256": "fcd3aa41fdad96fac38388d15838b9ea007e988f189ba7ffa99bd1cba75c000f",
+      "bytes": 11742
     },
     {
       "path": "portal.css",
-      "sha256": "ce155720ffcc22d50a57c6bad4279b46e634d65c3a1cc457504ded7248261fec",
-      "bytes": 7342
+      "sha256": "ee251f32db0ca9bbf2dd74126d0740d9b928eb1a61b7519ff51e7fbcbf605bf2",
+      "bytes": 7274
     },
     {
       "path": "portal.js",
@@ -6981,8 +6981,8 @@
     },
     {
       "path": "publishing-composer.js",
-      "sha256": "a102db74488973db4f551e2416941a2364cd91aaff05bf69a558297b52cca8ee",
-      "bytes": 39098
+      "sha256": "9e659f638c5dfae41fe19c5e65adffb7ee9594b512395a4bf257cf0c90d13073",
+      "bytes": 38979
     },
     {
       "path": "publishing-schedule-markers.js",

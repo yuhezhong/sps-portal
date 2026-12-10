@@ -122,7 +122,7 @@ for(const key of ['fbSingle','fbMulti','fbVideo','fbLink']){
 }
 deliveryRoutes.fbMulti.schedule={state:'development',result:['開發中：此介面暫未提供多圖 Meta 原生排程。可另選 SPS 定時發送。','In development: this interface does not currently expose multi-photo Meta-native scheduling. SPS scheduling is a separate option.'],steps:[...uiCases.fbMulti.steps,publishShot('在 Publishing 核對 Timing；Schedule via SPS 由 SPS 等到指定時間才送出，並非 Meta 原生排程。','Check Timing in Publishing. Schedule via SPS holds content until it is due; it is not Meta-native scheduling.','fbMulti-publish','Timing')]};
 deliveryRoutes.fbReel.draft.note=['使用已批准的 Reel；若未批准且找不到審批入口，先保留 SPS 草稿，請負責審批的同事協助。','Use an approved Reel. If approval is missing and there is no approval control, keep the SPS draft and ask your reviewer.'];
-deliveryRoutes.igStory.publish={state:'development',result:['立即發布暫不建議使用。可選 SPS 定時發送，在到期後核對每張 Story。','Immediate publishing is not currently recommended. Use SPS scheduling and verify each Story frame after dispatch.'],steps:[...uiCases.igStory.steps,uiStep('選上方 SPS 定時發送繼續。','Select Send later via SPS above to continue.')]};
+deliveryRoutes.igStory.publish={state:'development',result:['Instagram Story 請用 SPS 定時發送。','Use SPS scheduling for Instagram Stories.'],steps:[...uiCases.igStory.steps,uiStep('選上方 SPS 定時發送繼續。','Select Send later via SPS above to continue.')]};
 deliveryRoutes.wpArticle.publish.steps.push(uiStep('如果 Activity 顯示待核對，記下文章編號並聯絡 NML，不要在 SPS 再送一次。','If Activity says delivery needs verification, share the article ID with NML rather than submitting it again in SPS.'));
 uiCases.fbScheduleId.steps=[
  publishShot('在 Dashboard 用標題搜尋原內容，核對 Page，再點選該筆內容。不要建立另一篇貼文。','Search the Dashboard for the original title, check the Page and open that item. Do not create another post.','lookup-dashboard','Search dashboard'),
@@ -209,8 +209,8 @@ carouselCancellationWorkaround=currentFollowUp;
 deliveryModeLabel=function(key,platform){
  const unavailable=deliveryRoutes[uiCase]?.[key]?.state==='development';
  const label=key==='draft'?uiWord(platform==='wordpress'?'存到 WordPress 草稿':'存到 Meta 草稿',platform==='wordpress'?'WordPress draft':'Meta draft'):key==='schedule'?uiWord(platform==='facebook'?'Meta 原生排程':'SPS 定時發送',platform==='facebook'?'Meta-native schedule':'Send later via SPS'):key==='spsSchedule'?uiWord('SPS 定時發送','Send later via SPS'):uiWord('立即發布','Publish now');
- const caution=key==='publish'&&uiCase==='igStory';
- return label+(unavailable?(caution?uiWord(' · 暫不建議',' · Not recommended'):uiWord(' · 開發中',' · In development')):'');
+ const storyPublish=key==='publish'&&uiCase==='igStory';
+ return label+(unavailable?(storyPublish?uiWord(' · 未開放',' · Unavailable'):uiWord(' · 開發中',' · In development')):'');
 };
 schedulingExplanation=function(key){return uiWord(key==='wpArticle'?'SPS 會在指定時間把文章送到所選 WordPress 站點。':uiCases[key].platform==='instagram'?'Instagram 由 SPS 定時發送，排程不會預先出現在 Meta Calendar。':uiDeliveryMode==='spsSchedule'?'SPS 保存排程，到指定時間才送到 Facebook。':'Meta 原生排程會先送到 Facebook；SPS 定時發送則到指定時間才送出。',key==='wpArticle'?'SPS sends the article to the selected WordPress site at the scheduled time.':uiCases[key].platform==='instagram'?'SPS sends Instagram content when due. It does not appear in Meta Calendar in advance.':uiDeliveryMode==='spsSchedule'?'SPS holds the schedule and sends it to Facebook when due.':'Meta-native scheduling hands content to Facebook in advance. SPS scheduling sends it only when due.');};
 const previousPublishingStageIndices=deliveryStageIndices;

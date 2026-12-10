@@ -100,7 +100,7 @@ search=function(){
  beforeUnifiedSearch();rewriteGuideLinks();
  const query=input.value.trim().toLowerCase();if(!query)return;
  const found=[
-  {title:uiWord('SPS 支援哪些操作？','What does SPS support?'),text:'支援 不支援 維護中 排程 草稿 onboarding supported unavailable maintenance capabilities',href:'#portal/support',label:'SPS'},
+  {title:uiWord('SPS 功能一覽','SPS Feature Guide'),text:'支援 不支援 維護中 排程 草稿 onboarding supported unavailable maintenance capabilities',href:'#portal/support',label:'SPS'},
   ...composerSearchItems()
  ].filter(item=>(item.title+' '+item.text).toLowerCase().includes(query));
  if(!found.length)return;
