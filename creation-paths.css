@@ -1,0 +1,22 @@
+.creation-path-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 24px}
+.creation-path-nav .route-tab{white-space:normal;text-align:left;min-width:0;display:flex;align-items:center;gap:8px}
+.creation-gpt-nav{margin:0 0 24px}
+.jezz-gpt-guide .text-button{margin:4px 16px 4px 0;white-space:normal;text-align:left}
+.jezz-gpt-guide .prompt-head{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.creation-path-nav svg,.creation-gpt-nav svg{width:20px;height:20px;flex-shrink:0}
+.flow-stage>.route-tabs,.flow-stage>.creation-path-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 24px}
+.flow-stage>.route-tabs>.route-tab{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:10px 14px;font-size:14px;line-height:1.5;white-space:normal;text-align:left}
+.creation-module .agent-section>h2,.creation-module .agent-section>h3{font-size:22px;line-height:1.4;margin:0 0 12px}
+.creation-module .ui-steps h3,.creation-module .ui-steps h4{font-size:18px;line-height:1.5;margin:0 0 8px}
+.creation-module .ui-steps>li{padding:20px 0;gap:16px}
+.creation-module .ui-steps>li>div{min-width:0;width:100%}
+.creation-module .ui-steps p{font-size:16px;line-height:1.8;margin:0 0 12px}
+.creation-module .ui-steps .text-button{font-size:14px;line-height:1.5}
+.creation-module .agent-stage-nav{margin:22px 0}
+.creation-module .agent-stage-nav .route-tab{min-height:64px;padding:12px 14px;font-size:14px;line-height:1.5}
+.creation-module .agent-section{padding:24px 0}
+#main>.sop-workflows+nav.route-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:start;gap:10px;margin:0 0 24px;align-items:stretch}
+#main>.sop-workflows+nav.route-tabs>.route-tab{display:flex;justify-content:flex-start;align-items:center;gap:8px;min-width:0;min-height:64px;margin:0;padding:12px 14px;font-size:14px;line-height:1.5;text-align:left;white-space:normal;box-sizing:border-box}
+#main>.sop-workflows+nav.route-tabs>.route-tab svg{width:20px;height:20px;flex-shrink:0}
+.sop-method-nav .route-tab:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.creation-path-nav{display:grid;grid-template-columns:1fr;gap:8px}.creation-path-nav .route-tab{width:100%}.flow-stage>.route-tabs,.flow-stage>.creation-path-nav{display:grid;grid-template-columns:1fr}.flow-stage>.route-tabs>.route-tab{width:100%}.jezz-gpt-guide .prompt-head strong{font-size:15px}.creation-module .agent-stage-nav,.creation-module .web-connection-guide .agent-stage-nav{grid-template-columns:1fr}.creation-module .agent-section>h2{font-size:21px}}

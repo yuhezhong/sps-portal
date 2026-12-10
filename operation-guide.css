@@ -1,0 +1,21 @@
+.operation-guide .choices{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-bottom:24px}
+.operation-guide .choice{min-height:108px;padding:18px 20px;gap:14px}
+.operation-guide .choice strong{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.operation-guide .choice small{font-size:14px;line-height:1.6}
+.operation-guide .choice-icon{flex:0 0 44px;width:44px;height:44px}
+.guide-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.guide-methods .route-tab{justify-content:center;min-height:52px;white-space:normal;text-align:center}
+.guide-content{border-top:1px solid #dee5ef;padding-top:24px}
+.guide-content>.ui-explorer{margin-top:0;padding-top:0;border-top:0}
+.guide-content>.creation-module{border-top:0;padding-top:0}
+.guide-task-tabs{display:flex;gap:10px;margin:0 0 24px}
+.guide-content>.agent-section{border-top:0;padding-top:0}
+.guide-content .creation-module>.connection-only>.agent-section:first-child{border-top:0;padding-top:0}
+.guide-content>.creation-guide .creation-module-nav{margin-top:0}
+.operation-guide .flow-bottom{margin-top:32px}
+.ui-step-action{margin-top:16px;padding-left:14px;border-left:2px solid #dce4f1}
+.ui-step-action p{margin-bottom:6px}
+.ui-shot-dialog .fit-creation-shot{width:min(100%,calc((94vh - 100px)*var(--shot-ratio)));margin:0 auto}
+.operation-guide button:focus-visible{outline:3px solid #8575cc;outline-offset:3px}
+@media(max-width:900px){.operation-guide .choice{padding:16px 12px;gap:10px;align-items:flex-start}.operation-guide .choice-icon{display:none}.operation-guide .choice strong{font-size:16px}}
+@media(max-width:650px){.operation-guide .choices{grid-template-columns:1fr;gap:10px}.operation-guide .choice{display:flex;min-height:82px;align-items:center;padding:14px 16px}.operation-guide .choice-icon{display:flex}.guide-methods{grid-template-columns:1fr;gap:8px}.guide-methods .route-tab{min-height:48px}.guide-task-tabs .route-tab{flex:1;justify-content:center;white-space:normal}.guide-content{padding-top:20px}}

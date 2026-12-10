@@ -1,0 +1,18 @@
+.delivery-management-launch{min-height:42px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #9baccc;border-radius:6px;background:#fff;color:#405c91;font-size:14px;line-height:1.5;text-align:left}
+.delivery-management-launch:hover{background:#edf3ff;border-color:#5579b8}
+.delivery-management-dialog{width:min(1050px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:90vh;padding:0;border:1px solid #dce2ed;border-radius:8px;background:#fff;color:#202a42}
+.delivery-management-dialog::backdrop{background:#17213366}
+.delivery-management-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid #dce2ed}
+.delivery-management-dialog h2{font-size:21px;line-height:1.5;margin:0}
+.delivery-management-dialog header p{font-size:13px;color:#697890;margin:5px 0 0}
+.delivery-management-dialog header button{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center}
+.delivery-management-body{max-height:calc(90vh - 120px);overflow:auto;padding:4px 24px 24px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.delivery-management-body table{width:100%;border-collapse:collapse;table-layout:fixed}
+.delivery-management-body th,.delivery-management-body td{border:1px solid #dce2ed;padding:12px;text-align:left;vertical-align:top}
+.delivery-management-body thead th{background:#edf2fa;color:#3c5379}
+.delivery-management-body th:first-child{width:23%}
+.delivery-management-warning{margin-top:24px;padding:16px 0;border-top:2px solid #d8a963}
+.delivery-management-warning h3{font-size:17px;margin:0 0 8px;color:#855b26}
+.delivery-management-warning ol{padding-left:24px}
+.delivery-management-warning li{padding:4px 0}
+@media(max-width:680px){.delivery-management-dialog header{padding:16px}.delivery-management-dialog h2{font-size:18px}.delivery-management-body{padding:0 16px 16px;max-height:calc(90vh - 140px)}.delivery-management-body table,.delivery-management-body tbody,.delivery-management-body tr,.delivery-management-body th,.delivery-management-body td{display:block;width:100%}.delivery-management-body thead{display:none}.delivery-management-body tr{border-bottom:1px solid #dce2ed;padding:12px 0}.delivery-management-body tbody th,.delivery-management-body td{border:0;padding:6px 0}.delivery-management-body th:first-child{width:100%;font-size:16px}.delivery-management-body td::before{content:attr(data-label);display:block;font-weight:600;color:#3c5379}}

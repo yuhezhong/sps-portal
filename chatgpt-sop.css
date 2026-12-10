@@ -1,0 +1,10 @@
+.web-connection-steps h3{font-size:18px;line-height:1.5;margin:0 0 8px}
+.web-install-modes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.web-connection-guide .agent-section>h3{font-size:20px;margin:28px 0 8px}
+.web-connection-guide .agent-stage-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:651px){.web-connection-guide .agent-stage-nav:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.web-connection-guide .agent-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.agent-route-nav{flex-wrap:wrap}
+.chatgpt-access-handoff{margin-top:28px}
+.chatgpt-access-handoff>h3,.chatgpt-access-handoff>h4{font-size:18px;line-height:1.5;margin:24px 0 12px}
+@media(max-width:650px){.web-connection-guide .agent-stage-nav{grid-template-columns:1fr}.web-connection-steps h3{font-size:16px}.web-connection-guide .agent-stage-nav .route-tab{min-height:56px}}

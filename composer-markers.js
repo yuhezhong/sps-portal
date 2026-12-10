@@ -1,0 +1,17 @@
+Object.assign(manualMarkers,{
+ '../sps-composer-20261207/01-overview.jpg':{"Output format":[84.3319,0.2434,0.8333,1.7527],"Media":[95.599,6.1344,2.1875,2.1422],"Save draft":[94.1667,95.9591,3.5417,2.1422],"Edit post title":[49.6,1.1,1.1,2.15]},
+ '../sps-composer-20261207/02-media.jpg':{"Media":[95.599,6.1344,2.1875,2.1422],"Replace photo":[76.3127,26.5823,4.6875,2.1422],"Save Post media":[76.6915,45.6061,5.4688,2.1422]},
+ '../sps-composer-20261207/03-generate.jpg':{"Generate":[95,9.5424,3.3854,2.1422],"Mode":[81.5625,12.1227,0.8333,1.7527],"Direction for this run":[75.4167,64.1218,0.8333,1.7527]},
+ '../sps-composer-20261207/04-details.jpg':{"Details":[95.4427,12.9503,2.5,2.1422],"Collection":[75.4167,17.2575,0.8333,1.7527],"Save collection":[76.606,25.6314,5.2083,2.1422]},
+ '../sps-composer-20261207/05-references.jpg':{"References":[94.7396,16.3583,3.9063,2.1422],"Source links":[76.2439,11.295,4.1667,2.1422]},
+ '../sps-composer-20261207/06-files.jpg':{"Files":[81.4799,11.295,1.6667,2.1422]},
+ '../sps-composer-20261207/07-collection.jpg':{"From Collection":[84.0946,11.295,5.625,2.1422]},
+ '../sps-composer-20261207/08-publishing.jpg':{"Publishing":[94.9219,19.7663,3.5417,2.1422],"Selected destination":[75.7292,20.9043,0.8333,1.7527]},
+ '../sps-composer-20261207/09-delivery.jpg':{"Timing":[81.5625,77.3278,0.8333,1.7527],"Review destinations":[80.7031,82.3911,6.7708,2.1422]},
+ '../sps-composer-20261207/10-collaborations.jpg':{"Collaborations":[94.2969,23.1743,4.7917,2.1422],"Instagram":[78.1901,10.9177,3.3854,2.1422]},
+ '../sps-composer-20261207/11-collab-reel.jpg':{"Facebook Reel":[85.7422,10.9177,5.1042,2.1422]},
+ '../sps-composer-20261207/12-activity.jpg':{"Activity":[95.3906,26.5823,2.6042,2.1422],"Draft generation":[75.8468,18.0349,9.8958,2.1422]},
+ '../sps-composer-20261207/13-revisions.jpg':{"Revisions":[95.1302,29.9903,3.125,2.1422],"Saved revision":[79.1406,20.1406,9.8958,2.1422],"Back to current draft":[44.0959,10.224,6.9792,2.1422]},
+ '../sps-composer-20261207/14-image-settings.jpg':{"Image settings":[47.2559,8.666,5,2.1422],"Reference image":[75.625,35.656,0.8333,1.7527],"Generate image":[81.4844,90.555,5.2083,2.1422]},
+ '../sps-composer-20261207/15-source-example.jpg':{"Source links":[76.2437,11.295,4.1667,2.1422],"Client brief":[76.9,17.5268,4.4,2.1422]},
+});

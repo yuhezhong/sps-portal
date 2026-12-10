@@ -1,0 +1,22 @@
+.guide-section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;border-bottom:1px solid var(--line,#dce2ef);padding-bottom:12px}
+.guide-section-nav+.operation-guide{border-top:0;padding-top:0}
+.guide-section-nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;color:#536383;font-size:14px;text-decoration:none;border:1px solid transparent;border-radius:6px}
+.guide-section-nav a.active{background:#ecf2ff;border-color:#abc3ff;color:#345cbb}
+.guide-section-nav svg{width:17px;height:17px;flex:none}
+.composer-guide{display:grid;grid-template-columns:minmax(180px,220px) minmax(0,1fr);gap:32px;align-items:start}
+.composer-menu-nav{display:grid;gap:4px;position:sticky;top:100px}
+.composer-menu-nav a{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.5;color:#536383;text-decoration:none;border:1px solid transparent}
+.composer-menu-nav a:hover{background:#eef2f8}
+.composer-menu-nav a.active{background:#edf3ff;border-color:#aac2fc;color:#315bb5}
+.composer-menu-nav svg{width:18px;height:18px;flex:none}
+.composer-menu-body{min-width:0}
+.composer-menu-body h2{font-size:24px;line-height:1.4;margin:0 0 12px}
+.composer-menu-body h3{font-size:17px;line-height:1.55;margin:0 0 7px}
+.composer-purpose{font-size:16px;line-height:1.8;margin:0 0 16px}
+.composer-example{border-left:3px solid #7d9ec1;padding:8px 0 8px 14px;color:#536383;line-height:1.8;margin:0 0 12px}
+.composer-example strong{display:block;color:#344b69;font-size:14px;margin-bottom:3px}
+.composer-menu-body .ui-steps{margin-top:0}
+.composer-menu-body .ui-steps li{padding:22px 0}
+.composer-note{font-size:15px;line-height:1.8;border-top:1px solid var(--line,#dce2ef);padding-top:16px;color:#536383}
+@media(max-width:800px){.composer-guide{grid-template-columns:minmax(0,1fr);gap:24px}.composer-menu-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.composer-menu-nav a{font-size:13px;padding:8px;overflow-wrap:anywhere}.composer-menu-nav svg{width:16px;height:16px}.composer-menu-body h2{font-size:22px}}
+@media(max-width:480px){.composer-menu-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-section-nav a{padding:9px 8px}.composer-menu-body .ui-steps li{padding:18px 0}}
