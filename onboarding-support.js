@@ -9,7 +9,7 @@ const onboardingDeliverySupport = [
  ['Facebook', [
   ['fbSingle','單圖貼文','Single photo','yes','yes','yes','no'],
   ['fbMulti','多圖貼文','Multiple photos','yes','no','yes','no'],
-  ['fbVideo','一般影片','Video post','yes','yes','yes','development'],
+  ['fbVideo','一般影片','Video post','yes','yes','yes','no'],
   ['fbStatus','文字／背景貼文','Status Post','yes','yes','yes','no'],
   ['fbReel','Reel','Reel','yes','yes','yes','yes'],
   ['fbLink','Link Post','Link Post','yes','yes','yes','no']
@@ -49,32 +49,32 @@ const onboardingTaskSupport = [
  {
   label:['從文字起稿、改寫及存入 SPS 草稿','Write, revise and save an SPS draft'],
   href:'#flow/create/ui',
-  cells:[['yes','在編輯器用 Generate。','Use Generate in Composer.'],['yes','用現有 Pillar 或技能。','Use an existing Pillar or skill.'],['yes','透過 SPS 連接存草稿。','Save the draft through the SPS connection.']]
+  shared:['yes','SPS 介面用 Generate；Codex 用現有 Pillar 或技能；ChatGPT 透過 SPS 連接存草稿。','Use Generate in SPS, an existing Pillar or skill in Codex, or the SPS connection in ChatGPT.']
  },
  {
   label:['用 Word／PDF 做改寫素材','Rewrite from Word / PDF'],
   href:'#flow/composer/references',
-  cells:[['no','可把原文貼到 Generate。','Paste the source text into Generate instead.'],['yes','從電腦讀取文件。','Read the file from your computer.'],['yes','在對話附上文件。','Attach the file in chat.']]
+  shared:[null,'Codex 可讀取本機文件，ChatGPT 可在對話附檔；在 SPS 介面請把原文貼到 Generate。','Codex can read local files and ChatGPT accepts file attachments. In SPS, paste the source text into Generate.']
  },
  {
   label:['改期、取消或修改已排程內容','Reschedule, cancel or edit scheduled content'],
   href:'#flow/publish/ui/igCarousel/schedule',
-  cells:[['yes','Meta 排程到 Meta Business Suite 處理。','Manage Meta schedules in Meta Business Suite.'],['yes','從原排程操作。','Use the original schedule.'],['yes','缺少管理選項時，回原排程的管理頁。','If controls are missing, open the original schedule.']]
+  cells:[['not-applicable'],['yes','到 Meta Business Suite 管理原排程。','Manage the original schedule in Meta Business Suite.'],['yes','到 SPS 打開原排程。','Open the original schedule in SPS.']]
  },
  {
   label:['取得 Facebook 排程的 Meta ID','Find a scheduled Facebook post’s Meta ID'],
   href:'#flow/publish/ui/fbScheduleId/publish',
-  cells:Array.from({length:3},()=>['yes','須交由 Meta 排程（Schedule in Meta），才可在發布前取得編號。','Use Schedule in Meta to get the ID before publication.'])
+  cells:[['not-applicable'],['yes','須交由 Meta 排程（Schedule in Meta），才可在發布前取得編號。','Use Schedule in Meta to get the ID before publication.'],['no','發送前沒有 Meta 貼文編號。','No Meta post ID before delivery.']]
  },
  {
   label:['修改或移除已發布的 Facebook／Instagram 貼文','Edit or remove a live Facebook / Instagram post'],
   href:'#flow/publish/ui/fbSingle/publish',
-  cells:Array.from({length:3},()=>['no','請到 Meta Business Suite 或 Instagram App 處理。','Use Meta Business Suite or the Instagram app.'])
+  shared:['no','請到 Meta Business Suite 或 Instagram App 處理。','Use Meta Business Suite or the Instagram app.']
  },
  {
   label:['Collaboration 合作邀請','Collaboration invitations'],
   href:'#flow/composer/collaborations',
-  cells:[['no'],['no'],['no']]
+  shared:['no']
  }
 ];
 
@@ -90,25 +90,23 @@ function onboardingSupportTable(titleId,headers,body) {
  return `<div class="onboarding-table-wrap" role="region" aria-labelledby="${titleId}" tabindex="0"><table class="knowledge-table onboarding-support-table" aria-labelledby="${titleId}"><thead><tr>${columns}</tr></thead>${body}</table></div>`;
 }
 
-function onboardingSupportCell([key,zh,en]) {
- return `<td>${onboardingSupportState(key)}${zh?`<p>${uiWord(zh,en)}</p>`:''}</td>`;
+function onboardingSupportCell([key,zh,en],span=1) {
+ const copy=zh?uiWord(zh,en):'';
+ return `<td${span>1?` colspan="${span}"`:''}>${key?onboardingSupportState(key):''}${key&&copy?`<p>${copy}</p>`:copy}</td>`;
 }
 
 function onboardingSupport() {
  const deliveryHeaders=[['平台與格式','Platform and format'],['立即發布','Publish now'],['交給 Meta 排程','Schedule in Meta'],['由 SPS 定時發送','Schedule through SPS'],['存到平台草稿','Save to platform drafts']];
- const publishingHeaders=[['操作方式','Method'],...onboardingPublishingSupport.map(({label,href})=>[...label,href])];
- const taskHeaders=[['要做的事','Task'],...onboardingMethods];
+ const publishingHeaders=[['要做的事','Task'],...onboardingPublishingSupport.map(({label,href})=>[...label,href])];
  const delivery=onboardingDeliverySupport.map(([platform,formats])=>`<tbody><tr class="support-platform"><th scope="rowgroup" colspan="${deliveryHeaders.length}"><span>${platform}</span></th></tr>${formats.map(([id,zh,en,...states])=>`<tr><th scope="row"><a href="#flow/publish/ui/${id}/publish">${uiWord(zh,en)}</a></th>${states.map(key=>`<td>${onboardingSupportState(key)}</td>`).join('')}</tr>`).join('')}</tbody>`).join('');
  const publishing=`<tbody>${onboardingMethods.map((label,index)=>`<tr><th scope="row">${uiWord(...label)}</th>${onboardingPublishingSupport.map(mode=>onboardingSupportCell(mode.cells[index])).join('')}</tr>`).join('')}</tbody>`;
- const tasks=`<tbody>${onboardingTaskSupport.map(item=>`<tr><th scope="row"><a href="${item.href}">${uiWord(...item.label)}</a></th>${item.cells.map(onboardingSupportCell).join('')}</tr>`).join('')}</tbody>`;
+ const tasks=`<tbody>${onboardingTaskSupport.map(item=>`<tr><th scope="row"><a href="${item.href}">${uiWord(...item.label)}</a></th>${item.shared?onboardingSupportCell(item.shared,publishingHeaders.length-1):item.cells.map(cell=>onboardingSupportCell(cell)).join('')}</tr>`).join('')}</tbody>`;
  return `<section class="onboarding-support" id="onboarding-support" aria-labelledby="onboarding-support-title">
   <div class="onboarding-support-heading"><h2 id="onboarding-support-title">${uiWord('SPS 功能一覽','SPS Feature Guide')}</h2><a href="#portal/agenda">Onboarding Session</a></div>
   <h3 id="onboarding-delivery-title">${uiWord('發布與排程（SPS 介面）','Publishing and scheduling in SPS')}</h3>
   ${onboardingSupportTable('onboarding-delivery-title',deliveryHeaders,delivery)}
   <p class="onboarding-support-note">${uiWord('平台草稿不等於 SPS 草稿。Meta 排程看 Meta Calendar；SPS 定時發送看 SPS Calendar。','Platform drafts are separate from SPS drafts. Check schedules in Meta Calendar or SPS Calendar, depending on who owns them.')}</p>
   <h3 id="onboarding-publishing-method-title">${uiWord('發布方式比較','Compare publishing methods')}</h3>
-  ${onboardingSupportTable('onboarding-publishing-method-title',publishingHeaders,publishing)}
-  <h3 id="onboarding-task-title">${uiWord('其他操作','Other tasks')}</h3>
-  ${onboardingSupportTable('onboarding-task-title',taskHeaders,tasks)}
+  ${onboardingSupportTable('onboarding-publishing-method-title',publishingHeaders,publishing+tasks)}
  </section>`;
 }
