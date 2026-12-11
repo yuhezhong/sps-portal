@@ -1,7 +1,7 @@
 SPS Portal - standalone static edition
 
-Source: published version 122
-Commit: 912a23093b46a072b7c2970ce668e85cf906506e
+Source: published version 123
+Commit: f6a4870374bf2fa2e1a1594f11d31fc074daa80e
 Exported: 2026-12-11 (Asia/Hong_Kong)
 
 Open index.html directly, or publish this folder to any static HTTPS host.

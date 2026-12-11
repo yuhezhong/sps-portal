@@ -62,9 +62,9 @@ const onboardingTaskSupport = [
   cells:[['not-applicable'],['yes','到 Meta Business Suite 管理原排程。','Manage the original schedule in Meta Business Suite.'],['yes','到 SPS 打開原排程。','Open the original schedule in SPS.']]
  },
  {
-  label:['取得 Facebook 排程的 Meta ID','Find a scheduled Facebook post’s Meta ID'],
+  label:['取得 Facebook 貼文的 Meta ID','Find a Facebook post’s Meta ID'],
   href:'#flow/publish/ui/fbScheduleId/publish',
-  cells:[['not-applicable'],['yes','須交由 Meta 排程（Schedule in Meta），才可在發布前取得編號。','Use Schedule in Meta to get the ID before publication.'],['no','發送前沒有 Meta 貼文編號。','No Meta post ID before delivery.']]
+  cells:[['yes','發布成功後，在 Activity 查看發布回執。','After publishing succeeds, check the receipt in Activity.'],['yes','Meta 接收排程後，發布前即可取得。','Available before publication once Meta accepts the schedule.'],['yes','發送成功後查看發布回執；未發送前沒有編號。','Check the receipt after delivery succeeds. No ID before delivery.']]
  },
  {
   label:['修改或移除已發布的 Facebook／Instagram 貼文','Edit or remove a live Facebook / Instagram post'],
