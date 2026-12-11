@@ -1,6 +1,6 @@
 {
-  "sourceVersion": 123,
-  "commit": "f6a4870374bf2fa2e1a1594f11d31fc074daa80e",
+  "sourceVersion": 124,
+  "commit": "dc1fae3b6f891ed9ea89e2002642ccbdebb1a799",
   "exportDate": "2026-12-11",
   "requiresChatGPTLogin": false,
   "files": [
@@ -11,7 +11,7 @@
     },
     {
       "path": "README.txt",
-      "sha256": "b679fbba746fc696d75873afef020c2641109c9450fc6b9a7f8eceda77eecf99",
+      "sha256": "640a7917016c511f1525ae4c9d563dcd00bde47192a25d3b78ad6bbe4ac0d75c",
       "bytes": 883
     },
     {
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "af659a4dece5bbde6d330ffee31a132a4374445b60b24d770db99258028fdf77",
-      "bytes": 4633
+      "sha256": "5a01939ba7fc727ae0887f0d5e709d83a0fa74f04afba7d2fa76b18e71cbb729",
+      "bytes": 4643
     },
     {
       "path": "knowledge.css",
@@ -6981,8 +6981,8 @@
     },
     {
       "path": "publishing-composer.js",
-      "sha256": "56b12aa05da5f7e90559ea3bcf1da50db558445a96fadc35a632f7ed68821683",
-      "bytes": 42793
+      "sha256": "e5fe44ce116b86f421c21e05a5e1d50c413b65af19510057c02f5d2ec9712c5c",
+      "bytes": 43351
     },
     {
       "path": "publishing-schedule-markers.js",

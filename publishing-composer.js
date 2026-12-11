@@ -18,21 +18,21 @@ function composerPublishingPreparation(key){
  if(key==='fbStatus')steps.push(refreshedPublishShot('想用紫色背景時選 Purple。發布後到 Facebook 原帖核對顏色。','Choose Purple for a purple background. Check the colour on the Facebook post after publishing.','facebook-status-purple','Purple'));
  if(['fbLink','fbStatus'].includes(key))return steps;
  const photo=['fbSingle','igSingle'].includes(key),carousel=key==='igCarousel',story=key==='igStory';
- const add=photo?'Add photo':carousel?'Add slides':story?'Add media for frame 1':'Add video';
+ const add=photo?'Add photo':carousel?'Add slide':story?'Add media for frame 1':'Add video';
  steps.push(
-  S(`開啟 Media，按 ${add}，選擇要加入的素材。`,`Open Media and select ${add} to choose the media.`,key==='fbSingle'?'composer':'media',add),
-  S(carousel?'在素材選擇器按 Upload，可一次選取多張圖片，等待全部上傳完成。':`在素材選擇器按 Upload，選取本機${photo?'圖片':story?'圖片或影片':'MP4 影片'}，等待上傳完成。`,carousel?'In the media picker, select Upload, choose multiple images and wait for every upload.':`In the media picker, select Upload, choose the local ${photo?'image':story?'image or video':'MP4'} and wait for upload.`, 'picker','Upload'),
-  S(`核對已選檔案，再按選擇器下方的 ${add}。上傳完成後仍要按這一步，素材才會加入內容。`,`Check the selected files, then select ${add} at the bottom of the picker to attach them to the content.`,'apply',add)
+  S(`開啟 Media，按 ${add}，選擇要加入的素材。`,`Open Media and select ${add} to choose the media.`,key==='fbSingle'?'composer':'media',carousel?'Add slides':add),
+  S(carousel?'按 Upload。在電腦的選檔視窗，按住 ⌘ Command（Mac）或 Ctrl（Windows），逐個點選要加的檔案。可在同一個視窗選 JPG 和 MP4；選好後按「打開」。':`在素材選擇器按 Upload，選取本機${photo?'圖片':story?'圖片或影片':'MP4 影片'}，等待上傳完成。`,carousel?'Select Upload. In the file window, hold Command (Mac) or Ctrl (Windows) and click each file you want. You can select JPGs and MP4s in the same window. Then select Open.':`In the media picker, select Upload, choose the local ${photo?'image':story?'image or video':'MP4'} and wait for upload.`, 'picker','Upload'),
+  S(carousel?'回到 SPS，在 Selected 核對檔名，再按下方的 Add slide。看到每個檔案都出現在 Slides 清單，才算加入成功。':`核對已選檔案，再按選擇器下方的 ${add}。上傳完成後仍要按這一步，素材才會加入內容。`,carousel?'Back in SPS, check the filenames under Selected and click Add slide below. Check that every file appears in the Slides list before continuing.':`Check the selected files, then select ${add} at the bottom of the picker to attach them to the content.`,'apply',carousel?'Add slides':add)
  );
  if(key==='fbSingle')steps.push(S('確認照片已出現在左側預覽。若 Media 面板有 Save Post media，先按它保存照片，再按 Save draft。','Check that the photo appears in the preview. If the Media panel shows Save Post media, select it before Save draft.','ready','Save draft'));
- if(carousel)steps.push(S('用 Next slide 逐張檢查，必要時用 Move slide 控制調整次序，確認沒有漏頁或空白頁。','Inspect every slide with Next slide and use the Move slide controls to correct the order. Check for missing or empty slides.','order','Next slide / Move slide 2 up'));
+ if(carousel)steps.push(S('用 Next slide 逐頁檢查圖片和影片，確認每頁都符合這篇 Carousel 的比例。需要調整次序時，用 Move slide。','Use Next slide to check each image and video against the carousel’s required aspect ratio. Use Move slide to change the order.','order','Next slide / Move slide 2 up'));
  if(key==='igReel')steps.push(publishingGroup('加入 Reel 封面。','Add the Reel cover.',[
   S('在 Media 按 Add cover，開啟封面選擇器。','In Media, select Add cover to open the cover picker.','media','Add cover'),
   S('按 Upload 上傳封面，或選取素材庫已有的封面。','Upload the cover or select an existing one from the library.','cover-picker','Upload'),
   S('核對所選封面，再按下方 Add cover。','Check the selected cover and select Add cover at the bottom.','cover-apply','Add cover')
  ]));
  if(story)steps.push(S('需要多張 Story 時，按 Add frame，逐張加入素材並檢查次序。第一張已有 Frame 1，不用重複新增。','For more Story frames, select Add frame, attach media to each frame and check the order. Frame 1 already exists.','media','Add frame'));
- if(key!=='fbSingle')steps.push(S(`核對素材預覽，${carousel?'等待 Saved，確認圖片及次序已保存':`按 ${save}`}。${photo||carousel?'':'影片須等到 Ready，再保存。'}`,`Check the media preview and ${carousel?'wait for Saved to confirm the images and order':save}.${photo||carousel?'':' For video, wait for Ready before saving.'}`,carousel?'order':'save',carousel?'Publishing':save));
+ if(key!=='fbSingle')steps.push(S(`核對素材預覽，${carousel?'等到 Saved，確認素材和次序已儲存':`按 ${save}`}。${photo||carousel?'':'影片須等到 Ready，再保存。'}`,`Check the media preview and ${carousel?'wait for Saved to confirm the media and order':save}.${photo||carousel?'':' For video, wait for Ready before saving.'}`,carousel?'order':'save',carousel?'Publishing':save));
  return steps;
 }
 function composerFacebookMediaPreparation(key){const S=(zh,en,suffix,button)=>publishShot(zh,en,key+'-'+suffix,button),multi=key==='fbMulti';return [
