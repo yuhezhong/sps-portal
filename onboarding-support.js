@@ -8,7 +8,7 @@ const onboardingSupportStates = {
 const onboardingDeliverySupport = [
  ['Facebook', [
   ['fbSingle','單圖貼文','Single photo','yes','yes','yes','development'],
-  ['fbMulti','多圖貼文','Multiple photos','yes','development','yes','development'],
+  ['fbMulti','多圖貼文','Multiple photos','yes','no','yes','development'],
   ['fbVideo','一般影片','Video post','yes','yes','yes','development'],
   ['fbStatus','文字／背景貼文','Status Post','yes','yes','yes','no'],
   ['fbReel','Reel','Reel','yes','yes','yes','yes'],
