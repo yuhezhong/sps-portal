@@ -1,8 +1,7 @@
 const onboardingSupportStates = {
  yes:['支援','Supported'],
  no:['不支援','Not supported'],
- development:['開發中','In development'],
- maintenance:['維護中，暫不支援','Unavailable during maintenance']
+ development:['開發中','In development']
 };
 
 const onboardingDeliverySupport = [
@@ -49,17 +48,17 @@ const onboardingTaskSupport = [
  {
   label:['取得 Facebook 排程的 Meta ID','Find a scheduled Facebook post’s Meta ID'],
   href:'#flow/publish/ui/fbScheduleId/publish',
-  cells:[['yes','Meta 接納排程後才有編號。','An ID appears after Meta accepts the schedule.'],['yes'],['yes']]
+  cells:Array.from({length:3},()=>['yes','須交由 Meta 排程（Schedule in Meta），才可在發布前取得編號。','Use Schedule in Meta to get the ID before publication.'])
  },
  {
   label:['修改或移除已發布的 Facebook／Instagram 貼文','Edit or remove a live Facebook / Instagram post'],
   href:'#flow/publish/ui/fbSingle/publish',
-  cells:[['no','Facebook、Instagram 貼文到原平台處理；改 SPS 草稿不會改到已發布版本。','Manage Facebook or Instagram posts on the original platform. Editing the SPS draft does not update the live post.'],['no','Facebook、Instagram 到原平台處理。','Use Facebook or Instagram directly.'],['no','Facebook、Instagram 到原平台處理。','Use Facebook or Instagram directly.']]
+  cells:Array.from({length:3},()=>['no','請到 Meta Business Suite 或 Instagram App 處理。','Use Meta Business Suite or the Instagram app.'])
  },
  {
   label:['Collaboration 合作邀請','Collaboration invitations'],
   href:'#flow/composer/collaborations',
-  cells:Array(3).fill(['maintenance'])
+  cells:[['no'],['no'],['no']]
  }
 ];
 
