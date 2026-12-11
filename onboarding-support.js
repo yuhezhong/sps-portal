@@ -1,7 +1,8 @@
 const onboardingSupportStates = {
  yes:['支援','Supported'],
  no:['不支援','Not supported'],
- development:['開發中','In development']
+ development:['開發中','In development'],
+ 'not-applicable':['不適用','Not applicable']
 };
 
 const onboardingDeliverySupport = [
@@ -17,14 +18,29 @@ const onboardingDeliverySupport = [
   ['igSingle','單圖貼文','Single image','yes','no','yes','no'],
   ['igCarousel','Carousel','Carousel','yes','no','yes','no'],
   ['igReel','Reel','Reel','yes','no','yes','no'],
-  ['igStory','Story','Story','no','no','yes','no']
+  ['igStory','Story','Story','yes','no','yes','no']
  ]],
  ['WordPress', [
-  ['wpArticle','文章','Article','yes','no','yes','yes']
+  ['wpArticle','文章','Article','yes','not-applicable','yes','yes']
  ]]
 ];
 
 const onboardingTaskSupport = [
+ {
+  label:['立即發布','Publish now'],
+  href:'#flow/publish/ui/fbSingle/publish',
+  cells:[['yes'],['yes'],['yes']]
+ },
+ {
+  label:['交給 Meta 排程','Schedule in Meta'],
+  href:'#flow/publish/ui/fbSingle/schedule',
+  cells:[['yes','Facebook 格式見上表。','See Facebook formats above.'],['yes','Facebook 單圖及多圖。','Facebook single and multiple photos.'],['no','請用 SPS 介面。','Use the SPS interface instead.']]
+ },
+ {
+  label:['由 SPS 定時發送','Schedule via SPS'],
+  href:'#flow/publish/ui/fbSingle/spsSchedule',
+  cells:[['yes','格式見上表。','See formats above.'],['yes','Facebook（不含 Link Post）、Instagram；WordPress 排程請用 SPS 介面。','Facebook (except Link Posts) and Instagram. Schedule WordPress in the SPS interface.'],['yes','例如 Facebook、Instagram。','For example, Facebook and Instagram.']]
+ },
  {
   label:['從文字起稿、改寫及存入 SPS 草稿','Write, revise and save an SPS draft'],
   href:'#flow/create/ui',
@@ -34,11 +50,6 @@ const onboardingTaskSupport = [
   label:['用 Word／PDF 做改寫素材','Rewrite from Word / PDF'],
   href:'#flow/composer/references',
   cells:[['no','可把原文貼到 Generate。','Paste the source text into Generate instead.'],['yes','從電腦讀取文件。','Read the file from your computer.'],['yes','在對話附上文件。','Attach the file in chat.']]
- },
- {
-  label:['發布或排程已完成的圖文、影片或文章','Publish or schedule finished content'],
-  href:'#guides/skills',
-  cells:[['yes','格式見上表。','See the formats above.'],['yes','Link Post 只能立即發布；WordPress 排程用 SPS 介面。','Link Posts can only publish immediately. Schedule WordPress in SPS.'],['yes','缺少發布選項時，回 SPS 開啟同一份草稿。','If an action is missing, open the same draft in SPS.']]
  },
  {
   label:['改期、取消或修改已排程內容','Reschedule, cancel or edit scheduled content'],
@@ -63,7 +74,9 @@ const onboardingTaskSupport = [
 ];
 
 function onboardingSupportState(key) {
- const label=uiWord(...onboardingSupportStates[key]),symbol=key==='yes'?'✅':'❌';
+ const label=uiWord(...onboardingSupportStates[key]);
+ if(key==='not-applicable')return `<span class="support-state support-state--${key}">${label}</span>`;
+ const symbol=key==='yes'?'✅':'❌';
  return `<span class="support-state support-state--${key}"><span aria-hidden="true">${symbol}</span> ${key==='yes'||key==='no'?`<span class="sr-only">${label}</span>`:label}</span>`;
 }
 
@@ -81,7 +94,7 @@ function onboardingSupport() {
   <h3 id="onboarding-delivery-title">${uiWord('發布與排程（SPS 介面）','Publishing and scheduling in SPS')}</h3>
   ${onboardingSupportTable('onboarding-delivery-title',deliveryHeaders,delivery)}
   <p class="onboarding-support-note">${uiWord('平台草稿不等於 SPS 草稿。Meta 排程看 Meta Calendar；SPS 定時發送看 SPS Calendar。','Platform drafts are separate from SPS drafts. Check schedules in Meta Calendar or SPS Calendar, depending on who owns them.')}</p>
-  <h3 id="onboarding-task-title">${uiWord('其他操作','Other tasks')}</h3>
+  <h3 id="onboarding-task-title">${uiWord('操作方式比較','Compare ways to use SPS')}</h3>
   ${onboardingSupportTable('onboarding-task-title',taskHeaders,tasks)}
  </section>`;
 }
