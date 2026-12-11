@@ -8,6 +8,10 @@
 .delivery-main-section,.delivery-recovery,.delivery-follow-up{margin-top:32px;padding-top:24px;border-top:1px solid #dce2ed}
 .ui-explorer>.delivery-main-section{margin-top:24px;padding-top:0;border-top:0}
 .ui-explorer .ui-steps>li:last-child{border-bottom:0}
+.wordpress-setup.basics-terms{border-top:0;padding:0 0 14px}
+.wordpress-setup summary{justify-content:flex-start;min-height:44px}
+.wordpress-setup ol{margin:8px 0 12px;padding-inline-start:24px;font-size:15px;line-height:1.7}
+.wordpress-setup li+li{margin-top:8px}
 .delivery-main-section>h3,.delivery-recovery>h3,.delivery-follow-up>h3{font-size:20px;line-height:1.4;font-weight:700;margin:0 0 16px;color:#202b45}
 .delivery-recovery>p{font-size:15px;line-height:1.7;color:#596782}
 .delivery-recovery+.delivery-follow-up{margin-top:40px}

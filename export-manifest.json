@@ -1,7 +1,7 @@
 {
-  "sourceVersion": 114,
-  "commit": "06c1b759e9e5cfa1e0d0bc763473b15af95c1a1e",
-  "exportDate": "2026-12-10",
+  "sourceVersion": 115,
+  "commit": "34f8846f756eeb5d625d74e261347306288a66bc",
+  "exportDate": "2026-12-11",
   "requiresChatGPTLogin": false,
   "files": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": "README.txt",
-      "sha256": "88df51d66d4f36f4b79413195a6e11171b70c863ce6e9ca51c912c7083379fe9",
+      "sha256": "1a3624802332a7a35030ff3d1daeac886254cde8c776566819ce76e07b724579",
       "bytes": 883
     },
     {
@@ -6866,8 +6866,8 @@
     },
     {
       "path": "composer-guide.js",
-      "sha256": "b832488217ac8b2fd8c4c2884b08e93c8e27a4c71701fa24a72c8fcce6894e33",
-      "bytes": 19184
+      "sha256": "6007e3935a19e96a5e883af938c2f3b4d54925201c51ea2eb57a4bb2f3821ecb",
+      "bytes": 19397
     },
     {
       "path": "composer-markers.js",
@@ -6921,8 +6921,8 @@
     },
     {
       "path": "delivery-recovery.css",
-      "sha256": "2d2e3213bec97897d9b8fbbcdad5eb9b469623bd6993c8e29c234d20c9261c94",
-      "bytes": 2028
+      "sha256": "b1c516f96197518248159d222881befed8ef8dfd27f0a732f201bb5f87c7d941",
+      "bytes": 2293
     },
     {
       "path": "delivery-recovery.js",
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "b003c777c2f150647f717a1c68e1d8d90464228c2380dcc47948bec9128c7440",
-      "bytes": 4596
+      "sha256": "3173a72c508649e456107709662f29bc74b3ad506c5fe0afb37912110b7c9754",
+      "bytes": 4604
     },
     {
       "path": "knowledge.css",
@@ -6981,8 +6981,8 @@
     },
     {
       "path": "publishing-composer.js",
-      "sha256": "9e659f638c5dfae41fe19c5e65adffb7ee9594b512395a4bf257cf0c90d13073",
-      "bytes": 38979
+      "sha256": "46cb23ff4f838fa81b50d2437d90ea6a92722ba935d52aaa4ca0a9a046ec800a",
+      "bytes": 43185
     },
     {
       "path": "publishing-schedule-markers.js",
@@ -7041,8 +7041,8 @@
     },
     {
       "path": "ui-delivery.js",
-      "sha256": "4e88a7f3795698f4f43c9d8881eb366269289e73c45149be388f93f5b3bd10eb",
-      "bytes": 43578
+      "sha256": "70c63c1af4b466e11d6b32d40bba71c39cf7df20622e825484b4798afb5a7fd1",
+      "bytes": 43801
     },
     {
       "path": "ui-refreshed-markers.js",

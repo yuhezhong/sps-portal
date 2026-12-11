@@ -43,6 +43,16 @@ function composerFacebookMediaPreparation(key){const S=(zh,en,suffix,button)=>pu
  ...(multi?[S('再次按 Add photo 加入下一張，逐張重複；用 Move media 控制調整次序，確認沒有空白項目。','Select Add photo again for each additional image. Use Move media controls to arrange the order and remove empty items.','order','Add photo / Move media 2 up')]:[]),
  S(`核對${multi?'每張圖片及次序':'影片已完成處理'}，先按 Save Post media 保存素材，再按 Save draft 保存內容，等到 Saved。`,`Check ${multi?'every photo and its order':'that video processing is complete'}. Save Post media first, then Save draft, and wait for Saved.`,multi?'order':'save','Save Post media / Save draft')
 ];}
+function wordpressDirectSetup(){
+ const L=uiWord;
+ const steps=[
+  L('到 Organization Admin → Publishing → Direct WordPress → Connections，找到正確工作區和站點的那一列，按 Configure。即使兩個工作區都發到同一個網域，也要各自核對。','Open Organization Admin → Publishing → Direct WordPress → Connections. Find the row for the correct workspace and site, then select Configure. Check each workspace separately even if both use the same domain.'),
+  L('填 WordPress 的 HTTPS 網址、帳戶名稱和由 WordPress 管理員提供的 Application Password（不是平時登入的密碼）。只需送草稿就保留 Draft-only；需要公開發布、排程或更新，才開 Allow publishing, scheduling, and article updates。只有需要指定其他作者才開 Allow SPS to assign other authors。按 Verify and save connection，等到 Verified。','Enter the WordPress HTTPS URL, username and an Application Password from the WordPress administrator, not the normal sign-in password. Keep Draft-only if that is all you need. Enable Allow publishing, scheduling, and article updates only if needed, and Allow SPS to assign other authors only when required. Select Verify and save connection and look for Verified.'),
+  L('在 Article fields 選同一站點，設定並儲存這個站要用的文章欄位。到 Verification 驗證已儲存的版本並啟用；看到 This profile is active in Studio 才完成。','In Article fields, select the same site and save the fields it needs. In Verification, verify the saved version and activate it. Check for This profile is active in Studio.'),
+  L('在 Page assignments 找到要發稿的 SPS Page，按 Manage in Pages。在 WordPress → Enabled sites 勾選站點；需要自動帶入才設為 Default site。按 Save WordPress defaults。','In Page assignments, find the SPS Page that will publish and select Manage in Pages. Enable the site under WordPress → Enabled sites, set Default site only if needed, then select Save WordPress defaults.')
+ ];
+ return `<details class="basics-terms wordpress-setup"><summary><span>${L('管理員：設定 Direct WordPress','Admin: Set up Direct WordPress')}</span>${I('chevron-down')}</summary><ol>${steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><a class="text-button" href="https://spa.nmg.com.hk/organization-admin?section=publishing&amp;plugin=wordpress&amp;pluginTab=connections" target="_blank" rel="noopener noreferrer">${I('external-link')}${L('開啟 SPS 連線設定','Open SPS connection settings')}</a></details>`;
+}
 function composerArticlePreparation(){const S=(zh,en,suffix,button)=>publishShot(zh,en,'wpArticle-'+suffix,button);return [
  S('填 Title、Excerpt 和文章內容，再按 Save article。等待保存完成。','Enter Title, Excerpt and the article body, then Save article and wait for saving.','body','Title / Excerpt / Article body / Save article'),
  publishingGroup('加入或替換主圖。','Add or replace the featured image.',[
@@ -59,20 +69,19 @@ function composerArticlePreparation(){const S=(zh,en,suffix,button)=>publishShot
   S('檢查插入位置；用 Move image up／down 調整，再按 Save article。其他內文圖重複以上步驟。','Check the position, use Move image up or down if needed and Save article. Repeat for additional body images.','inline-save','Move image down / Save article')
  ]),
  S('有需要時在 Details 填 SEO title、Article slug、Focus keyword 和 SEO description，再按 Save article。','Complete SEO title, Article slug, Focus keyword and SEO description in Details as needed, then Save article.','details','SEO title / Article slug / Focus keyword / SEO description'),
- S('開啟 Publishing，選 WordPress site and delivery route。核對網域，確保不是另一個站點。','Open Publishing and select WordPress site and delivery route. Check the domain before continuing.','route','WordPress site and delivery route'),
- S('在 WordPress categories 輸入分類名稱，從搜尋結果選取分類。分類 ID 必須屬於剛選的站點。','Search by name in WordPress categories and select the category. Its ID must belong to the selected site.','category-search','Category name and ID'),
- S('按需要填標籤、作者及 WordPress slug；Featured image 選 Use article hero，或選本次需要的圖片來源。','Set tags, author and WordPress slug as needed. Set Featured image to Use article hero or the required source.','settings','Additional publish tags / WordPress author override / Featured image source'),
+ S('開啟右側 Publishing，在 WordPress site and delivery route 選「站點名稱 via Direct WordPress」，再核對下面的網域。若只見 WordPress automation，或找不到所需站點，請管理員檢查上面的連線和 Page 設定。若舊稿提示欄位設定已更新，按 Use current profile，再核對下方資料。','Open Publishing on the right. Under WordPress site and delivery route, choose the site ending in via Direct WordPress and verify the domain below. If you see only WordPress automation or the site is missing, ask your admin to check the connection and Page setup above. If an older draft reports a profile change, select Use current profile and review the fields again.','route','WordPress site and delivery route'),
+ S('在同一個 Publishing 面板，用 WordPress categories 搜尋並選取分類。沒改就沿用該站的預設分類；不要填另一個站點的 ID。','In the same Publishing panel, search and select a category in WordPress categories. Leave it alone to use the site default; do not copy an ID from another site.','category-search','Category name and ID'),
+ S('在 Publishing 按需要核對 Additional publish tags、WordPress author override、WordPress slug 和 Featured image source。要用 SPS 稿的主圖，就選 Use article hero。','In Publishing, check Additional publish tags, WordPress author override, WordPress slug and Featured image source as needed. Choose Use article hero to send the featured image from the SPS article.','settings','Additional publish tags / WordPress author override / Featured image source'),
  publishingGroup('有指定要求才調整站點設定。','Change site-specific settings only when required.',[
   S('展開 Site-specific settings，按需要設定文章密碼、廣告及內容來源。','Expand Site-specific settings and set the article password, ads and content source as required.','site-options-a','Article password / In-article ads / Content lifespan'),
   S('檢查商業文章標記、目錄及防止覆寫等選項，沒有特別要求就保留預設值。','Check sales-article, table-of-contents and overwrite-protection options. Keep defaults unless required.','site-options-b','Table of contents / Prevent article overwrite / Prevent title overwrite')
- ]),
- S('按 Save publishing settings，等待保存。這與 Save article 是兩個不同的保存動作；改過文章後，再核對站點及發布設定。','Select Save publishing settings and wait. This is separate from Save article. Recheck the site and publishing settings after editing the article.','save-settings','Save publishing settings')
+ ])
 ];}
 for(const key of Object.keys(composerPublishingFormats))uiCases[key].steps=composerPublishingPreparation(key);
 
 const composerPublishingReceipt={
  fbSingle:['fbSingle-published','Open Facebook post'],fbMulti:['fbMulti-published','Open Facebook post'],fbVideo:['fbVideo-published','Activity / Copy ID'],fbStatus:['fbStatus-published','Open Facebook post'],fbLink:['fbLink-published-details','Copy ID / View on Facebook'],fbReel:['fbReel-published','View Facebook Reel / View Activity'],
- igSingle:['igSingle-published','Open Instagram post'],igCarousel:['igCarousel-published','Open Instagram post'],igReel:['igReel-published','Open Instagram post / View Activity'],igStory:['igStory-published','Copy ID'],wpArticle:['wpArticle-published','Open Project U edit link']
+ igSingle:['igSingle-published','Open Instagram post'],igCarousel:['igCarousel-published','Open Instagram post'],igReel:['igReel-published','Open Instagram post / View Activity'],igStory:['igStory-published','Copy ID']
 };
 function composerResultStep(key,mode){
  const platform=uiCases[key].platform;
@@ -80,10 +89,11 @@ function composerResultStep(key,mode){
   ?publishShot('等待顯示 Scheduled in Meta，再按 Manage delivery 核對原排程。','Wait for Scheduled in Meta and select Manage delivery to inspect the original schedule.','fbSingle-meta-scheduled','Manage delivery')
   :uiStep('在原稿的 Activity 核對同一專頁的排程狀態和時間；若顯示待核對，不要再送一次。','In Activity on the original post, verify the schedule status and time for the same Page; do not resend if verification is still pending.');
  if(platform==='facebook'&&mode==='spsSchedule'&&['fbStatus','fbLink'].includes(key))return schedulePageShot('等 Publishing 顯示已排程，再到 SPS 的 Calendar 核對日期、時間和專頁。SPS 的排程不會預先出現在 Meta。','Wait for Publishing to show the schedule, then verify its date, time and Page in the SPS Calendar. An SPS schedule does not appear in Meta before dispatch.','calendar-filters','Calendar / Calendar Page / Destination');
- if(mode==='spsSchedule'||mode==='schedule'&&platform==='instagram'||key==='wpArticle'&&mode==='schedule')return publishShot('等待顯示 Scheduled，核對帳戶、日期及時區。這時仍未公開；如要改時間或取消，使用下方原排程的管理步驟。','Wait for Scheduled and check the account, date and timezone. It is not published yet. Use the original schedule controls below for changes or cancellation.',key+(key==='fbReel'?'-sps-scheduled':'-scheduled'),key==='fbLink'?'Activity':key==='igReel'||key==='igStory'?'More actions':key==='fbReel'?'Cancel unsent destination':'Manage delivery');
+ if(key==='wpArticle'&&mode==='schedule')return publishShot('回 Publishing 或 Activity 核對站點和時間，看到 Scheduled 才算排程成功。文章還沒公開。','Check the site and time in Publishing or Activity. Scheduled confirms the schedule, not public publication.','wpArticle-scheduled','Manage delivery');
+ if(mode==='spsSchedule'||mode==='schedule'&&platform==='instagram')return publishShot('等待顯示 Scheduled，核對帳戶、日期及時區。這時仍未公開；如要改時間或取消，使用下方原排程的管理步驟。','Wait for Scheduled and check the account, date and timezone. It is not published yet. Use the original schedule controls below for changes or cancellation.',key+(key==='fbReel'?'-sps-scheduled':'-scheduled'),key==='fbLink'?'Activity':key==='igReel'||key==='igStory'?'More actions':key==='fbReel'?'Cancel unsent destination':'Manage delivery');
  if(mode==='spsSchedule')return publishShot('在 Publishing 核對 Scheduled、專頁及時間；排程完成不等於已公開。','In Publishing, check Scheduled, the Page and the time. A schedule is not a public post.',key+(key==='fbReel'?'-sps-scheduled':'-scheduled'),key==='fbReel'?'Cancel unsent destination':'Manage delivery');
+ if(platform==='wordpress')return uiStep('在 Activity 或 Publishing 找到這次發布紀錄，核對站點和 WordPress 文章編號。用原文連結確認讀者能開啟文章；若看不到，先查同一篇，不要再送一次。','In Activity or Publishing, find this delivery and check the site and WordPress article ID. Open the article link to confirm readers can access it. If it is missing, check that same article before sending again.');
  const [file,button]=composerPublishingReceipt[key];
- if(platform==='wordpress')return publishShot('在 SPS 核對是否顯示 Published，並找到原文章連結。','In SPS, check whether it shows Published and find the original article link.',file,button);
  if(key==='igStory')return publishShot('在 Activity 展開原帳戶的回執，逐張核對結果；部分已發布時不要整組重發。','Expand the original account receipt in Activity and check each frame; do not resend a partly published set.',file,button);
  return publishShot('在 SPS 確認正確的專頁或帳戶顯示 Published，並核對原貼文連結或編號。','In SPS, confirm that the intended Page or account shows Published and check the original post link or ID.',file,button);
 }
@@ -92,7 +102,11 @@ function composerPublishingRoute(key,mode){
  const scheduled=mode==='schedule'||mode==='spsSchedule';
  let steps=[...uiCases[key].steps];
  if(wp){
-  steps.push(S(mode==='draft'?'Publish status 選 Draft，Timing 選 Send now；保存發布設定後按 Create WordPress draft。':scheduled?'Publish status 選 Publish，Timing 選 Schedule via SPS，填 Scheduled for 及時區，保存發布設定後按 Schedule via SPS。':'Publish status 選 Publish，Timing 選 Send now；保存發布設定後按 Publish WordPress Article。',mode==='draft'?'Set Publish status to Draft and Timing to Send now. Save publishing settings, then Create WordPress draft.':scheduled?'Set Publish status to Publish and Timing to Schedule via SPS. Enter Scheduled for, check the timezone, save publishing settings and select Schedule via SPS.':'Set Publish status to Publish and Timing to Send now. Save publishing settings, then Publish WordPress Article.',mode==='schedule'?'schedule-entry':mode,mode==='draft'?'Create WordPress draft':scheduled?'Schedule via SPS':'Publish WordPress Article'));
+  const action=mode==='draft'?'Create WordPress draft':scheduled?'Schedule via SPS':'Publish WordPress Article';
+  steps.push(S(mode==='draft'?'Publish status 選 Draft，Timing 選 Send now。WordPress 會收到一篇未公開的草稿。':scheduled?'Publish status 選 Publish，Timing 選 Schedule via SPS，再填 Scheduled for 並核對時區。':'Publish status 選 Publish，Timing 選 Send now。確認現在就要公開才選這個組合。',mode==='draft'?'Set Publish status to Draft and Timing to Send now. WordPress receives an unpublished draft.':scheduled?'Set Publish status to Publish and Timing to Schedule via SPS, then fill Scheduled for and check the timezone.':'Set Publish status to Publish and Timing to Send now. Use this combination only for immediate public publication.',scheduled?'schedule':'save-settings',scheduled?'Publish status / Timing / Scheduled time':'Publish status / Timing'));
+  steps.push(S('按 Save publishing settings。這只儲存站點、分類、發布狀態和時間；內文和圖片要用 Save article 儲存。','Select Save publishing settings. This saves the site, categories, status and timing; use Save article to save the body and images.',scheduled?'schedule':'save-settings','Save publishing settings'));
+  steps.push(S('如果畫面顯示 Send for review，按下後請有審批權限的同事核對文章及發布設定。可以直接審批和送出的同事，可用下一步的按鈕。','If you see Send for review, select it and ask an authorised reviewer to check the article and publishing settings. A reviewer with direct delivery access can use the button in the next step.','save-settings','Send for review'));
+  steps.push(S(`核對站點和發布設定後，按 ${action}。`,`After checking the site and publishing settings, select ${action}.`,scheduled?'schedule-entry':mode,action));
  }else{
   steps.push(S(`開啟 Publishing，只選本次要${mode==='draft'?'送草稿':'發布'}的${platform==='instagram'?'Instagram 帳戶':'Facebook 專頁'}。Timing 選 ${mode==='draft'?'Send to Meta as draft':mode==='publish'?'Publish now':mode==='schedule'&&platform==='facebook'?'Schedule in Meta':'Schedule via SPS'}${scheduled?'，填日期時間並核對時區':''}，再按 Review destinations。`,`Open Publishing and select only the intended ${platform==='instagram'?'Instagram account':'Facebook Page'}. Set Timing to ${mode==='draft'?'Send to Meta as draft':mode==='publish'?'Publish now':mode==='schedule'&&platform==='facebook'?'Schedule in Meta':'Schedule via SPS'}${scheduled?', enter the date and time and check the timezone':''}, then Review destinations.`,mode,'Timing / Review destinations'));
  }
@@ -123,7 +137,6 @@ for(const key of ['fbSingle','fbMulti','fbVideo','fbLink']){
 deliveryRoutes.fbMulti.schedule={state:'development',result:['開發中：此介面暫未提供多圖 Meta 原生排程。可另選 SPS 定時發送。','In development: this interface does not currently expose multi-photo Meta-native scheduling. SPS scheduling is a separate option.'],steps:[...uiCases.fbMulti.steps,publishShot('在 Publishing 核對 Timing；Schedule via SPS 由 SPS 等到指定時間才送出，並非 Meta 原生排程。','Check Timing in Publishing. Schedule via SPS holds content until it is due; it is not Meta-native scheduling.','fbMulti-publish','Timing')]};
 deliveryRoutes.fbReel.draft.note=['使用已批准的 Reel；若未批准且找不到審批入口，先保留 SPS 草稿，請負責審批的同事協助。','Use an approved Reel. If approval is missing and there is no approval control, keep the SPS draft and ask your reviewer.'];
 deliveryRoutes.igStory.publish={state:'development',result:['Instagram Story 請用 SPS 定時發送。','Use SPS scheduling for Instagram Stories.'],steps:[...uiCases.igStory.steps,uiStep('選上方 SPS 定時發送繼續。','Select Send later via SPS above to continue.')]};
-deliveryRoutes.wpArticle.publish.steps.push(uiStep('如果 Activity 顯示待核對，記下文章編號並聯絡 NML，不要在 SPS 再送一次。','If Activity says delivery needs verification, share the article ID with NML rather than submitting it again in SPS.'));
 uiCases.fbScheduleId.steps=[
  publishShot('在 Dashboard 用標題搜尋原內容，核對 Page，再點選該筆內容。不要建立另一篇貼文。','Search the Dashboard for the original title, check the Page and open that item. Do not create another post.','lookup-dashboard','Search dashboard'),
  publishShot('在編輯器選 Facebook 輸出，開啟 Publishing，找到同一專頁及時間的 Manage delivery。','Select the Facebook output, open Publishing and find Manage delivery for the same Page and time.','fbSingle-meta-scheduled','Manage delivery'),
@@ -218,12 +231,12 @@ deliveryStageIndices=function(steps,unavailable=false){
  if(!composerPublishingFormats[uiCase])return previousPublishingStageIndices(steps,unavailable);
  const save=Math.max(0,steps.findIndex(s=>/Save draft|Save Reel draft|Save Story draft|Save article/.test(s[lang]||'')));
  const delivery=uiCases[uiCase].steps.length;
- return unavailable?[0,save,steps.length-1]:[0,save,delivery,delivery+1,steps.length-1];
+ return unavailable?[0,save,steps.length-1]:[0,save,delivery,delivery+(uiCase==='wpArticle'?2:1),steps.length-1];
 };
 const previousComposerStageNavigation=deliveryStageNavigation;
 deliveryStageNavigation=function(labels,route,unavailable,hasFollowUp=false){
  if(composerPublishingFormats[uiCase]&&!unavailable){
-  labels=uiWord(['準備內容','保存內容','帳戶與時間','審批與確認','核對結果'],['Prepare content','Save content','Account & timing','Review & confirm','Verify result']);
+  labels=uiWord(['準備內容','保存內容',uiCase==='wpArticle'?'站點與時間':'帳戶與時間','審批與確認','核對結果'],['Prepare content','Save content',uiCase==='wpArticle'?'Site & timing':'Account & timing','Review & confirm','Verify result']);
   if(hasFollowUp&&hasSpsScheduleManagement(uiCases[uiCase].platform,uiDeliveryMode)){
    hasFollowUp=publishingAftercareSections.map(([id,zh,en,icon])=>({label:uiWord(zh,en),icon,target:`delivery-action-${id}`}));
   }else if(hasFollowUp&&uiDeliveryMode==='schedule'){

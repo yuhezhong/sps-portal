@@ -1,8 +1,8 @@
 SPS Portal - standalone static edition
 
-Source: published version 114
-Commit: 06c1b759e9e5cfa1e0d0bc763473b15af95c1a1e
-Exported: 2026-12-10 (Asia/Hong_Kong)
+Source: published version 115
+Commit: 34f8846f756eeb5d625d74e261347306288a66bc
+Exported: 2026-12-11 (Asia/Hong_Kong)
 
 Open index.html directly, or publish this folder to any static HTTPS host.
 No Node.js, build step, backend, database, or ChatGPT login is required.
