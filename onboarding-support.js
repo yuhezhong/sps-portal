@@ -25,7 +25,7 @@ const onboardingDeliverySupport = [
  ]]
 ];
 
-const onboardingTaskSupport = [
+const onboardingPublishingSupport = [
  {
   label:['立即發布','Publish now'],
   href:'#flow/publish/ui/fbSingle/publish',
@@ -40,7 +40,12 @@ const onboardingTaskSupport = [
   label:['由 SPS 定時發送','Schedule via SPS'],
   href:'#flow/publish/ui/fbSingle/spsSchedule',
   cells:[['yes','格式見上表。','See formats above.'],['yes','Facebook（不含 Link Post）、Instagram；WordPress 排程請用 SPS 介面。','Facebook (except Link Posts) and Instagram. Schedule WordPress in the SPS interface.'],['yes','例如 Facebook、Instagram。','For example, Facebook and Instagram.']]
- },
+ }
+];
+
+const onboardingMethods = [['SPS 介面','SPS interface'],['Codex','Codex'],['ChatGPT 網頁版','ChatGPT on the web']];
+
+const onboardingTaskSupport = [
  {
   label:['從文字起稿、改寫及存入 SPS 草稿','Write, revise and save an SPS draft'],
   href:'#flow/create/ui',
@@ -81,20 +86,29 @@ function onboardingSupportState(key) {
 }
 
 function onboardingSupportTable(titleId,headers,body) {
- return `<div class="onboarding-table-wrap" role="region" aria-labelledby="${titleId}" tabindex="0"><table class="knowledge-table onboarding-support-table" aria-labelledby="${titleId}"><thead><tr>${headers.map(label=>`<th scope="col">${uiWord(...label)}</th>`).join('')}</tr></thead>${body}</table></div>`;
+ const columns=headers.map(([zh,en,href])=>`<th scope="col">${href?`<a href="${href}">${uiWord(zh,en)}</a>`:uiWord(zh,en)}</th>`).join('');
+ return `<div class="onboarding-table-wrap" role="region" aria-labelledby="${titleId}" tabindex="0"><table class="knowledge-table onboarding-support-table" aria-labelledby="${titleId}"><thead><tr>${columns}</tr></thead>${body}</table></div>`;
+}
+
+function onboardingSupportCell([key,zh,en]) {
+ return `<td>${onboardingSupportState(key)}${zh?`<p>${uiWord(zh,en)}</p>`:''}</td>`;
 }
 
 function onboardingSupport() {
  const deliveryHeaders=[['平台與格式','Platform and format'],['立即發布','Publish now'],['交給 Meta 排程','Schedule in Meta'],['由 SPS 定時發送','Schedule through SPS'],['存到平台草稿','Save to platform drafts']];
- const taskHeaders=[['要做的事','Task'],['SPS 介面','SPS interface'],['Codex','Codex'],['ChatGPT 網頁版','ChatGPT on the web']];
+ const publishingHeaders=[['操作方式','Method'],...onboardingPublishingSupport.map(({label,href})=>[...label,href])];
+ const taskHeaders=[['要做的事','Task'],...onboardingMethods];
  const delivery=onboardingDeliverySupport.map(([platform,formats])=>`<tbody><tr class="support-platform"><th scope="rowgroup" colspan="${deliveryHeaders.length}"><span>${platform}</span></th></tr>${formats.map(([id,zh,en,...states])=>`<tr><th scope="row"><a href="#flow/publish/ui/${id}/publish">${uiWord(zh,en)}</a></th>${states.map(key=>`<td>${onboardingSupportState(key)}</td>`).join('')}</tr>`).join('')}</tbody>`).join('');
- const tasks=`<tbody>${onboardingTaskSupport.map(item=>`<tr><th scope="row"><a href="${item.href}">${uiWord(...item.label)}</a></th>${item.cells.map(([key,zh,en])=>`<td>${onboardingSupportState(key)}${zh?`<p>${uiWord(zh,en)}</p>`:''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const publishing=`<tbody>${onboardingMethods.map((label,index)=>`<tr><th scope="row">${uiWord(...label)}</th>${onboardingPublishingSupport.map(mode=>onboardingSupportCell(mode.cells[index])).join('')}</tr>`).join('')}</tbody>`;
+ const tasks=`<tbody>${onboardingTaskSupport.map(item=>`<tr><th scope="row"><a href="${item.href}">${uiWord(...item.label)}</a></th>${item.cells.map(onboardingSupportCell).join('')}</tr>`).join('')}</tbody>`;
  return `<section class="onboarding-support" id="onboarding-support" aria-labelledby="onboarding-support-title">
   <div class="onboarding-support-heading"><h2 id="onboarding-support-title">${uiWord('SPS 功能一覽','SPS Feature Guide')}</h2><a href="#portal/agenda">Onboarding Session</a></div>
   <h3 id="onboarding-delivery-title">${uiWord('發布與排程（SPS 介面）','Publishing and scheduling in SPS')}</h3>
   ${onboardingSupportTable('onboarding-delivery-title',deliveryHeaders,delivery)}
   <p class="onboarding-support-note">${uiWord('平台草稿不等於 SPS 草稿。Meta 排程看 Meta Calendar；SPS 定時發送看 SPS Calendar。','Platform drafts are separate from SPS drafts. Check schedules in Meta Calendar or SPS Calendar, depending on who owns them.')}</p>
-  <h3 id="onboarding-task-title">${uiWord('操作方式比較','Compare ways to use SPS')}</h3>
+  <h3 id="onboarding-publishing-method-title">${uiWord('發布方式比較','Compare publishing methods')}</h3>
+  ${onboardingSupportTable('onboarding-publishing-method-title',publishingHeaders,publishing)}
+  <h3 id="onboarding-task-title">${uiWord('其他操作','Other tasks')}</h3>
   ${onboardingSupportTable('onboarding-task-title',taskHeaders,tasks)}
  </section>`;
 }

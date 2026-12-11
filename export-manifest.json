@@ -1,6 +1,6 @@
 {
-  "sourceVersion": 119,
-  "commit": "e02d5432c1d1d4e8a0220a53d43f9dfb85e93383",
+  "sourceVersion": 120,
+  "commit": "eba05f33b819ae5d03b657b32c367018ee3fb901",
   "exportDate": "2026-12-11",
   "requiresChatGPTLogin": false,
   "files": [
@@ -11,7 +11,7 @@
     },
     {
       "path": "README.txt",
-      "sha256": "515590e4b51869ee184fbb8e5670c9490af3c317da737126127af35c87bb5dd2",
+      "sha256": "18003efe77771bbc25211564557b19104cde6b84ecf52cc2bd78cf75bccbd3ef",
       "bytes": 883
     },
     {
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "f71daf250081d6ba4a497c623b6ab8e4a2ce4b9a1312288afe18b318c769b8da",
-      "bytes": 4633
+      "sha256": "712e1c5d866e0fd04a6bb9ec28d7951a08b85893a529816fa03f532802593824",
+      "bytes": 4635
     },
     {
       "path": "knowledge.css",
@@ -6946,8 +6946,8 @@
     },
     {
       "path": "onboarding-support.js",
-      "sha256": "31e96bce63b1a4ee43e24848653e3451a404b80d3b39a76211e12634ea0bc83c",
-      "bytes": 6848
+      "sha256": "f94659d540241818ce5c6798b1f8a1d70bb5cbf8b728b20ca12a98d97e604346",
+      "bytes": 7621
     },
     {
       "path": "onboarding.js",
