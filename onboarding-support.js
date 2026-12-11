@@ -15,10 +15,10 @@ const onboardingDeliverySupport = [
   ['fbLink','Link Post','Link Post','yes','yes','yes','development']
  ]],
  ['Instagram', [
-  ['igSingle','單圖貼文','Single image','yes','no','yes','no'],
-  ['igCarousel','Carousel','Carousel','yes','no','yes','no'],
-  ['igReel','Reel','Reel','yes','no','yes','no'],
-  ['igStory','Story','Story','yes','no','yes','no']
+  ['igSingle','單圖貼文','Single image','yes','not-applicable','yes','not-applicable'],
+  ['igCarousel','Carousel','Carousel','yes','not-applicable','yes','not-applicable'],
+  ['igReel','Reel','Reel','yes','not-applicable','yes','not-applicable'],
+  ['igStory','Story','Story','yes','not-applicable','yes','not-applicable']
  ]],
  ['WordPress', [
   ['wpArticle','文章','Article','yes','not-applicable','yes','yes']
