@@ -186,8 +186,8 @@
     },
     {
       "path": "assets/skills/spa-upload-to-publish.zip",
-      "sha256": "27ec490e3f3b5553e3dd95438ce5d340915bef33875dc428727cfa21bb63cbd9",
-      "bytes": 27402
+      "sha256": "f3b9c6a9f3773173fd75c9d51d5905f9b8226cbf2025c8fcfd9964ca8d3eb8ed",
+      "bytes": 33643
     },
     {
       "path": "assets/sps-composer-20261207/01-overview.jpg",
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "dff6e29a293228a58442fb886f60c6987aa3110b7b39e452ea2b8d95d91a8dcf",
-      "bytes": 4633
+      "sha256": "b761493de8aeade72da4ba59b668ece2e92d76be2d6a5bcfd8df95874c032203",
+      "bytes": 4638
     },
     {
       "path": "knowledge.css",
@@ -6941,8 +6941,8 @@
     },
     {
       "path": "knowledge.js",
-      "sha256": "8df8d0cf73de56b468615b86ba4a2ef43c74b927199f0a111c7eb0b30059a7d1",
-      "bytes": 70785
+      "sha256": "c3e33b64b3658c3ef5031abac7b4eadd2e29ed48f26e4f0d09d36104096f6b82",
+      "bytes": 70847
     },
     {
       "path": "onboarding-support.js",
