@@ -26,8 +26,8 @@
     },
     {
       "path": "agent-sop.js",
-      "sha256": "633a3881e88dd2d83d65944aee01e507189351a5048f2807769d18919c9012b0",
-      "bytes": 27817
+      "sha256": "02265231c0ff4c939030c606db68b5b2816b2115f36c6a2a4cbe930e154e54e5",
+      "bytes": 27767
     },
     {
       "path": "app.js",
@@ -186,8 +186,8 @@
     },
     {
       "path": "assets/skills/spa-upload-to-publish.zip",
-      "sha256": "b0566ac0186124d058a60ee68a6ff69fcb15b44b00358de69de6d948f89bd5f7",
-      "bytes": 22034
+      "sha256": "27ec490e3f3b5553e3dd95438ce5d340915bef33875dc428727cfa21bb63cbd9",
+      "bytes": 27402
     },
     {
       "path": "assets/sps-composer-20261207/01-overview.jpg",
@@ -6931,8 +6931,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "5a01939ba7fc727ae0887f0d5e709d83a0fa74f04afba7d2fa76b18e71cbb729",
-      "bytes": 4643
+      "sha256": "dff6e29a293228a58442fb886f60c6987aa3110b7b39e452ea2b8d95d91a8dcf",
+      "bytes": 4633
     },
     {
       "path": "knowledge.css",
@@ -6941,8 +6941,8 @@
     },
     {
       "path": "knowledge.js",
-      "sha256": "3975dc3964d5c6488c77f843442251bb2f6acc454be77206c52222a3a821d500",
-      "bytes": 70742
+      "sha256": "8df8d0cf73de56b468615b86ba4a2ef43c74b927199f0a111c7eb0b30059a7d1",
+      "bytes": 70785
     },
     {
       "path": "onboarding-support.js",
